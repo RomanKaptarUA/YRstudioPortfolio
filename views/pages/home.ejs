@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<h1><%= site.name %></h1>
+<p class="lead"><%= site.tagline %></p>
+
+<div class="grid">
+  <% people.forEach((person) => { %>
+    <a class="card" href="/<%= person.slug %>">
+      <% if (person.photo) { %><img src="<%= person.photo %>" alt=""><% } %>
+      <h2><%= person.name %></h2>
+      <p><%= person.role %></p>
+    </a>
+  <% }) %>
+</div>
+
+<h2>Наші роботи</h2>
+<div class="grid">
+  <% people.forEach((person) => { %>
+    <% person.projects.forEach((project) => { %>
+      <%- include('../partials/project-card', { person, project, showAuthor: true }) %>
+    <% }) %>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>
