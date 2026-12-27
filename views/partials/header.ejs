@@ -2,18 +2,18 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> | <%= site.name %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="<%= site.about %>">
+  <meta name="theme-color" content="#050508">
+  <title><%= title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}` %></title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Unbounded:wght@400&family=Onest:wght@400..600&display=swap">
   <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/light.js" defer></script>
   <script src="/js/main.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="/"><%= site.name %></a>
-    <nav aria-label="Головна навігація">
-      <% people.forEach((p) => { %>
-        <a href="/<%= p.slug %>"><%= p.name %></a>
-      <% }) %>
-    </nav>
-  </header>
-  <main>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <div class="page">

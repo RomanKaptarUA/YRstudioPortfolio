@@ -1,23 +1,39 @@
 <%- include('../partials/header') %>
-<h1><%= site.name %></h1>
-<p class="lead"><%= site.tagline %></p>
+<header class="intro">
+  <canvas class="light" aria-hidden="true"></canvas>
+  <div class="intro__text">
+    <h1><%= site.name %></h1>
+    <p><%= site.tagline %></p>
+  </div>
+  <nav class="nav" aria-label="Головне меню">
+    <a href="#projects">Проєкти</a>
+    <a href="#about">Про студію</a>
+    <% if (contacts.length) { %><a href="#contact">Контакти</a><% } %>
+  </nav>
+</header>
 
-<div class="grid">
-  <% people.forEach((person) => { %>
-    <a class="card" href="/<%= person.slug %>">
-      <% if (person.photo) { %><img src="<%= person.photo %>" alt=""><% } %>
-      <h2><%= person.name %></h2>
-      <p><%= person.role %></p>
-    </a>
-  <% }) %>
-</div>
+<main id="content">
+  <section id="projects">
+    <h2>Проєкти</h2>
+    <div class="projects">
+      <% projects.forEach((project) => { %>
+        <%- include('../partials/project-card', { project }) %>
+      <% }) %>
+    </div>
+  </section>
 
-<h2>Наші роботи</h2>
-<div class="grid">
-  <% people.forEach((person) => { %>
-    <% person.projects.forEach((project) => { %>
-      <%- include('../partials/project-card', { person, project, showAuthor: true }) %>
-    <% }) %>
-  <% }) %>
-</div>
+  <section id="about">
+    <h2>Про студію</h2>
+    <p class="about"><%= site.about %></p>
+  </section>
+
+  <% if (contacts.length) { %>
+    <section id="contact">
+      <h2>Контакти</h2>
+      <p class="links">
+        <% contacts.forEach((c) => { %><a href="<%= c.url %>"><%= c.label %></a><% }) %>
+      </p>
+    </section>
+  <% } %>
+</main>
 <%- include('../partials/footer') %>

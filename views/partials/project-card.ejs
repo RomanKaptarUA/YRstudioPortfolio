@@ -1,6 +1,13 @@
-<a class="card" href="/<%= person.slug %>/<%= project.slug %>">
-  <% if (project.image) { %><img src="<%= project.image %>" alt="" loading="lazy"><% } %>
-  <h3><%= project.title %></h3>
-  <p><%= project.summary %></p>
-  <% if (locals.showAuthor) { %><p class="author">Автор: <%= person.name %></p><% } %>
-</a>
+<article class="project"<% if (project.color) { %> data-tint="<%= project.color %>"<% } %>>
+  <a class="project__image" href="/projects/<%= project.slug %>" tabindex="-1" aria-hidden="true">
+    <% if (project.image) { %><img src="<%= project.image %>" alt=""><% } %>
+  </a>
+  <div>
+    <h3><a href="/projects/<%= project.slug %>"><%= project.title %></a></h3>
+    <p><%= project.summary %></p>
+    <p class="meta"><%= [project.year, ...project.tags].filter(Boolean).join(', ') %></p>
+    <% if (project.link) { %>
+      <p class="links"><a href="<%= project.link %>" target="_blank" rel="noopener">Відкрити сайт</a></p>
+    <% } %>
+  </div>
+</article>

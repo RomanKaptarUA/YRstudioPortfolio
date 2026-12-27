@@ -1,5 +1,13 @@
 <%- include('../partials/header') %>
-<h1><%= title %></h1>
-<p><%= message %></p>
-<p><a href="/">На головну</a></p>
+<header class="intro">
+  <canvas class="light" aria-hidden="true"></canvas>
+  <div class="intro__text">
+    <h1 class="title"><%= title %></h1>
+    <p><%= message %></p>
+  </div>
+  <nav class="nav" aria-label="Головне меню">
+    <a href="/">На головну</a>
+  </nav>
+</header>
+<main id="content"></main>
 <%- include('../partials/footer') %>
