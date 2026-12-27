@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { site } from './data/site.js';
-import { people } from './data/people.js';
+import { imageDirs } from './data/content.js';
 import pagesRouter from './routes/pages.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -11,15 +11,12 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(root, 'views'));
 
-// Доступні в усіх шаблонах
+// Доступне в усіх шаблонах
 app.locals.site = site;
-app.locals.people = people;
 
 app.use(express.static(path.join(root, 'public')));
-// Зображення кожного лежать у його папці: people/roma/images -> /images/roma
-for (const { slug } of people) {
-  app.use(`/images/${slug}`, express.static(path.join(root, 'people', slug, 'images')));
-}
+// Зображення з усіх папок people/*/images мають спільну адресу /images
+for (const dir of imageDirs) app.use('/images', express.static(dir));
 
 app.use('/', pagesRouter);
 
