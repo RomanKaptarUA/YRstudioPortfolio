@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { findPerson } from '../data/people/index.js';
+import { findPerson } from '../data/people.js';
 
 const router = Router();
 

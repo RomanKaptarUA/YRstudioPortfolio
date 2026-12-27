@@ -1,4 +1,4 @@
 export const site = {
   name: 'YRstudio',
-  tagline: 'Портфоліо двох авторів',
+  tagline: 'Спільне портфоліо Роми та Юри',
 };

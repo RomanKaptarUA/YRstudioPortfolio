@@ -2,4 +2,5 @@
   <% if (project.image) { %><img src="<%= project.image %>" alt="" loading="lazy"><% } %>
   <h3><%= project.title %></h3>
   <p><%= project.summary %></p>
+  <% if (locals.showAuthor) { %><p class="author">Автор: <%= person.name %></p><% } %>
 </a>

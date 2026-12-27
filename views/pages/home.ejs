@@ -11,4 +11,13 @@
     </a>
   <% }) %>
 </div>
+
+<h2>Наші роботи</h2>
+<div class="grid">
+  <% people.forEach((person) => { %>
+    <% person.projects.forEach((project) => { %>
+      <%- include('../partials/project-card', { person, project, showAuthor: true }) %>
+    <% }) %>
+  <% }) %>
+</div>
 <%- include('../partials/footer') %>
