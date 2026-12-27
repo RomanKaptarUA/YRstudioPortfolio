@@ -1,20 +1,21 @@
 <%- include('../partials/header') %>
-<header class="intro">
-  <canvas class="light" aria-hidden="true"<% if (project.color) { %> data-base="<%= project.color %>"<% } %>></canvas>
-  <div class="intro__text">
-    <h1 class="title"><%= project.title %></h1>
-    <p><%= [project.year, ...project.tags].filter(Boolean).join(', ') %></p>
-  </div>
-  <nav class="nav" aria-label="Головне меню">
-    <a href="/#projects">Усі проєкти</a>
-  </nav>
-</header>
+<%- include('../partials/intro', { current: project.category }) %>
 
 <main id="content" class="detail">
-  <% if (project.image) { %><img src="<%= project.image %>" alt="Знімок сайту: <%= project.title %>"><% } %>
-  <p><%= project.description || project.summary %></p>
+  <div class="heading">
+    <h1><%= tr(project.title) %></h1>
+    <a class="back" href="/">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+      <%= t('back') %>
+    </a>
+  </div>
+  <% if (project.image) { %><img src="<%= project.image %>" alt="<%= tr(project.title) %>"><% } %>
+  <% if (project.year) { %><p class="year"><%= project.year %></p><% } %>
+  <p><%= tr(project.description) || tr(project.summary) %></p>
+  <%- include('../partials/tags', { tags: project.tags }) %>
   <% if (project.link) { %>
-    <p class="links"><a href="<%= project.link %>" target="_blank" rel="noopener">Відкрити сайт</a></p>
+    <p><a href="<%= project.link %>" target="_blank" rel="noopener"><%= t('openSite') %></a></p>
   <% } %>
 </main>
+<script src="/js/back.js"></script>
 <%- include('../partials/footer') %>
