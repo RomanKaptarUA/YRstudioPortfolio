@@ -1,13 +1,11 @@
-<article class="project"<% if (project.color) { %> data-tint="<%= project.color %>"<% } %>>
-  <a class="project__image" href="/projects/<%= project.slug %>" tabindex="-1" aria-hidden="true">
-    <% if (project.image) { %><img src="<%= project.image %>" alt=""><% } %>
-  </a>
+<article class="project">
+  <div class="project__image">
+    <% if (project.image) { %><img src="<%= project.image %>" alt=""><% } else { %><%- include('mark') %><% } %>
+  </div>
   <div>
-    <h3><a href="/projects/<%= project.slug %>"><%= project.title %></a></h3>
-    <p><%= project.summary %></p>
-    <p class="meta"><%= [project.year, ...project.tags].filter(Boolean).join(', ') %></p>
-    <% if (project.link) { %>
-      <p class="links"><a href="<%= project.link %>" target="_blank" rel="noopener">Відкрити сайт</a></p>
-    <% } %>
+    <h3><a href="/projects/<%= project.slug %>"><%= tr(project.title) %></a></h3>
+    <% if (project.year) { %><p class="year"><%= project.year %></p><% } %>
+    <p><%= tr(project.summary) %></p>
+    <%- include('tags', { tags: project.tags }) %>
   </div>
 </article>

@@ -1,0 +1,5 @@
+<% if (tags.length) { %>
+  <ul class="tags">
+    <% tags.forEach((tag) => { %><li><%= tr(tag) %></li><% }) %>
+  </ul>
+<% } %>

@@ -1,6 +1,8 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { defaultLanguage, translate } from './i18n.js';
+import { categories, findCategory } from './site.js';
 
 // Збирає проєкти, контакти й зображення з папок people/<ім'я>/ в один список.
 // Імена папок потрібні лише для розробки: у шаблони вони не передаються.
@@ -22,7 +24,13 @@ function assertUnique(items, kind) {
   }
 }
 
-function toProject(data, slug) {
+function toProject(data, slug, owner) {
+  if (data.category && !findCategory(data.category)) {
+    const allowed = categories.map((c) => c.slug).join(', ');
+    throw new Error(
+      `people/${owner}/projects/${slug}.js: невідома category "${data.category}". Можна: ${allowed}.`,
+    );
+  }
   return {
     title: data.title,
     summary: data.summary ?? '',
@@ -30,7 +38,7 @@ function toProject(data, slug) {
     tags: data.tags ?? [],
     link: data.link ?? '',
     year: data.year ?? null,
-    color: /^#[0-9a-f]{6}$/i.test(data.color) ? data.color : '',
+    category: data.category ?? '',
     image: data.image ? `/images/${encodeURIComponent(path.posix.basename(data.image))}` : '',
     slug,
   };
@@ -53,7 +61,7 @@ async function loadPerson(owner) {
     imagesPath: fileURLToPath(imagesDir),
     imageFiles: visible(imageFiles),
     projects: await Promise.all(
-      slugs.map(async (slug) => toProject(await load(new URL(`${slug}.js`, projectsDir)), slug)),
+      slugs.map(async (slug) => toProject(await load(new URL(`${slug}.js`, projectsDir)), slug, owner)),
     ),
   };
 }
@@ -69,7 +77,7 @@ assertUnique(people.flatMap((p) => p.imageFiles.map((name) => ({ name, owner: p.
 // Спершу нові, далі за назвою: порядок не залежить від автора
 export const projects = people
   .flatMap((p) => p.projects)
-  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title, 'uk'));
+  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || translate(a.title, defaultLanguage).localeCompare(translate(b.title, defaultLanguage), 'uk'));
 
 export const contacts = people.flatMap((p) => p.contacts);
 export const imageDirs = people.map((p) => p.imagesPath);

@@ -1,37 +1,22 @@
 <%- include('../partials/header') %>
-<header class="intro">
-  <canvas class="light" aria-hidden="true"></canvas>
-  <div class="intro__text">
-    <h1><%= site.name %></h1>
-    <p><%= site.tagline %></p>
-  </div>
-  <nav class="nav" aria-label="Головне меню">
-    <a href="#projects">Проєкти</a>
-    <a href="#about">Про студію</a>
-    <% if (contacts.length) { %><a href="#contact">Контакти</a><% } %>
-  </nav>
-</header>
+<%- include('../partials/intro', { isHome: true, current: category ? category.slug : '' }) %>
 
 <main id="content">
-  <section id="projects">
-    <h2>Проєкти</h2>
-    <div class="projects">
-      <% projects.forEach((project) => { %>
-        <%- include('../partials/project-card', { project }) %>
-      <% }) %>
-    </div>
-  </section>
+  <div class="heading">
+    <h2><%= category ? tr(category.label) : t('allWorks') %></h2>
+    <% if (category) { %><a href="/"><%= t('showAll') %></a><% } %>
+  </div>
 
-  <section id="about">
-    <h2>Про студію</h2>
-    <p class="about"><%= site.about %></p>
-  </section>
+  <% projects.forEach((project) => { %>
+    <%- include('../partials/project-card', { project }) %>
+  <% }) %>
+  <% if (!projects.length) { %><p><%= t('empty') %></p><% } %>
 
   <% if (contacts.length) { %>
-    <section id="contact">
-      <h2>Контакти</h2>
-      <p class="links">
-        <% contacts.forEach((c) => { %><a href="<%= c.url %>"><%= c.label %></a><% }) %>
+    <section class="contacts">
+      <h2><%= t('contacts') %></h2>
+      <p>
+        <% contacts.forEach((c) => { %><a href="<%= c.url %>"><%= tr(c.label) %></a><% }) %>
       </p>
     </section>
   <% } %>

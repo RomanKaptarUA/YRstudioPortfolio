@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="<%= lang %>">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="<%= site.about %>">
-  <meta name="theme-color" content="#050508">
-  <title><%= title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}` %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="<%= t('description') %>">
+  <meta name="theme-color" content="#14040a">
+  <title><%= title ? `${title} | ${site.name}` : `${site.name} | ${t('tagline')}` %></title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Unbounded:wght@400&family=Onest:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap">
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/light.js" defer></script>
-  <script src="/js/main.js" defer></script>
+  <script src="/js/lang.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#content">Перейти до вмісту</a>
+  <a class="skip" href="#content"><%= t('skip') %></a>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__glow"></div>
+    <div class="backdrop__cursor"></div>
+    <div class="backdrop__pearls"></div>
+  </div>
   <div class="page">
+    <div class="lang" role="group" aria-label="<%= t('language') %>">
+      <% languages.forEach((l) => { %>
+        <button type="button" data-lang="<%= l.code %>" lang="<%= l.code %>" title="<%= l.name %>" aria-pressed="<%= l.code === lang %>"><%= l.label %></button>
+      <% }) %>
+    </div>

@@ -1,0 +1,13 @@
+<%# Ліва колонка. На головній назва студії є заголовком сторінки. %>
+<% const current = locals.current || ''; const tag = locals.isHome ? 'h1' : 'p'; %>
+<header class="intro">
+  <div>
+    <<%= tag %> class="brand"><a href="/"><%- include('logo') %></a></<%= tag %>>
+    <p class="tagline"><%= t('tagline') %></p>
+  </div>
+  <nav class="menu" aria-label="<%= t('menu') %>">
+    <% categories.forEach((c) => { %>
+      <a href="/works/<%= c.slug %>"<% if (c.slug === current) { %> aria-current="true"<% } %>><%= tr(c.label) %></a>
+    <% }) %>
+  </nav>
+</header>
