@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<p><a href="/<%= person.slug %>">← <%= person.name %></a></p>
+<h1><%= project.title %></h1>
+<ul class="tags">
+  <% project.tags.forEach((tag) => { %><li><%= tag %></li><% }) %>
+</ul>
+<% if (project.image) { %><img src="<%= project.image %>" alt="<%= project.title %>"><% } %>
+<p><%= project.description %></p>
+<% if (project.link) { %><p><a href="<%= project.link %>">Переглянути проєкт</a></p><% } %>
+<%- include('../partials/footer') %>

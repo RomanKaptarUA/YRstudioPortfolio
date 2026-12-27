@@ -1,0 +1,5 @@
+<a class="card" href="/<%= person.slug %>/<%= project.slug %>">
+  <% if (project.image) { %><img src="<%= project.image %>" alt="" loading="lazy"><% } %>
+  <h3><%= project.title %></h3>
+  <p><%= project.summary %></p>
+</a>

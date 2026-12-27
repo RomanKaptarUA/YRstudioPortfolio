@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<% if (person.photo) { %><img class="photo" src="<%= person.photo %>" alt="<%= person.name %>"><% } %>
+<h1><%= person.name %></h1>
+<p class="lead"><%= person.role %></p>
+<p><%= person.bio %></p>
+
+<h2>Навички</h2>
+<ul class="tags">
+  <% person.skills.forEach((skill) => { %><li><%= skill %></li><% }) %>
+</ul>
+
+<h2>Проєкти</h2>
+<div class="grid">
+  <% person.projects.forEach((project) => { %>
+    <%- include('../partials/project-card', { person, project }) %>
+  <% }) %>
+</div>
+
+<% if (person.contacts.length) { %>
+  <h2>Контакти</h2>
+  <ul>
+    <% person.contacts.forEach((c) => { %><li><a href="<%= c.url %>"><%= c.label %></a></li><% }) %>
+  </ul>
+<% } %>
+<%- include('../partials/footer') %>

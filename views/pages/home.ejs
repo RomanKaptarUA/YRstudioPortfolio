@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<h1><%= site.name %></h1>
+<p class="lead"><%= site.tagline %></p>
+
+<div class="grid">
+  <% people.forEach((person) => { %>
+    <a class="card" href="/<%= person.slug %>">
+      <% if (person.photo) { %><img src="<%= person.photo %>" alt=""><% } %>
+      <h2><%= person.name %></h2>
+      <p><%= person.role %></p>
+    </a>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>
