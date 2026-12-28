@@ -44,6 +44,8 @@ function toProject(data, slug, owner) {
     category: data.category ?? '',
     image: imageUrl(data.image),
     cover: imageUrl(data.cover || data.image),
+    alt: data.alt ?? '', // що на картинці картки
+    imageAlt: data.cover ? '' : (data.alt ?? ''),
     slug,
   };
 }

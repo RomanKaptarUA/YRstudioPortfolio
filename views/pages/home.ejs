@@ -2,10 +2,10 @@
 <%- include('../partials/intro', { isHome: true, current }) %>
 
 <main id="content">
-  <%# Проєкти кожної вкладки. Показується лише відкрита, решту висуває public/js/panels.js %>
-  <% panels.forEach(({ category, projects }) => { %>
-    <section class="panel<%= category.slug === current ? ' is-shown is-pinned' : '' %>" data-panel="<%= category.slug %>">
-      <div class="heading"><h2><%= tr(category.label) %></h2></div>
+  <%# Проєкти кожної вкладки. На головній спершу вибрані роботи. Решту висуває public/js/panels.js %>
+  <% panels.forEach(({ slug, label, projects }) => { %>
+    <section class="panel<%= slug === (current || 'featured') ? ' is-shown is-pinned' : '' %>" data-panel="<%= slug %>">
+      <div class="heading"><h2><%= tr(label) %></h2></div>
       <% projects.forEach((project) => { %>
         <%- include('../partials/project-card', { project }) %>
       <% }) %>

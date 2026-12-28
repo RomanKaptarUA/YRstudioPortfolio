@@ -110,10 +110,11 @@ main { position: relative; z-index: 0; padding: 80px 0; }
   .contact:hover .contact__list { visibility: visible; opacity: 1; transition: opacity .25s .12s, visibility 0s .08s; }
 }
 
-/* ===== Напис унизу, що відкриває контакти ===== */
-.reach { position: fixed; z-index: 1; bottom: 26px; left: calc(max(0px, (100vw - 1240px) / 2) + 40px); }
-.reach button { padding: 10px 0; border: 0; background: none; color: var(--ink); font: 400 13px/1.6 "Unbounded", "Manrope", sans-serif; letter-spacing: .04em; text-align: left; text-shadow: 0 2px 10px #000; cursor: pointer; transition: color .2s; }
-.reach button:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+/* ===== Контакти внизу ===== */
+.reach { position: fixed; z-index: 1; bottom: 22px; left: calc(max(0px, (100vw - 1240px) / 2) + 40px); display: grid; justify-items: start; }
+.reach div { display: flex; align-items: center; font-size: 15px; text-shadow: 0 1px 8px #000; }
+.reach a { display: block; padding: 3px 0; font-weight: 600; text-decoration: none; }
+.reach span { min-width: 82px; color: var(--text); }
 
 /* ===== Ліва частина ===== */
 .intro {
@@ -128,7 +129,9 @@ main { position: relative; z-index: 0; padding: 80px 0; }
 .brand { line-height: 0; }
 .brand a { display: inline-block; }
 .logo { width: 290px; max-width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 60%)); }
-.tagline { margin-top: 20px; font-size: 18px; }
+.tagline { max-width: 350px; margin-top: 20px; font-size: 18px; line-height: 1.45; }
+.cta { display: inline-block; margin-top: 22px; padding: 12px 24px; border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; transition: background .2s; }
+.cta:hover { background: var(--accent); color: var(--bg); }
 
 .works { position: relative; margin: auto; padding-bottom: 72px; }
 .works__title { position: absolute; right: calc(100% + 44px); top: calc(50% - 36px); translate: 0 -50%; width: min-content; font: 400 12px/1.7 "Unbounded", "Manrope", sans-serif; letter-spacing: .14em; text-align: right; text-transform: uppercase; color: var(--accent); }
@@ -162,20 +165,10 @@ main { position: relative; z-index: 0; padding: 80px 0; }
 .heading h1 { font-size: 32px; letter-spacing: -.02em; }
 h2 { font-size: 20px; }
 
-/* Одне велике фото, далі два поруч різної ширини, і знову. Підпис завжди під своїм фото */
-.panel.is-shown, .panel.is-leaving { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 72px 28px; align-items: start; }
-.panel > p { grid-column: 1 / -1; }
-.panel .heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* назва вкладки вже є в меню */
-.project { position: relative; grid-column: 1 / -1; }
-.project:nth-of-type(3n+2) { grid-column: span 7; }
-.project:nth-of-type(3n) { grid-column: span 5; }
-.project__image { aspect-ratio: 8 / 5; }
-.project:nth-of-type(3n+1) .project__image { aspect-ratio: 2 / 1; }
-.project:nth-of-type(3n) .project__image { aspect-ratio: 1; }
-.project__text { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-top: 12px; text-shadow: 0 1px 10px rgb(20 4 10 / 75%); }
-.project__text > p:not(.year), .project__text > ul { width: 100%; }
-.project:nth-of-type(3n+1) h3 { font-size: 28px; letter-spacing: -.02em; }
-.detail::before {
+.project { position: relative; z-index: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
+.project + .project { margin-top: 48px; }
+/* темне скло під карткою, розмітку не зсуває */
+.project::before, .detail::before {
   content: "";
   position: absolute;
   inset: -16px;
@@ -184,16 +177,21 @@ h2 { font-size: 20px; }
   border-radius: 14px;
   background: linear-gradient(150deg, rgb(66 12 31 / 88%), rgb(24 4 11 / 93%) 60%);
   box-shadow: 0 24px 48px -12px rgb(0 0 0 / 65%), inset 0 1px 0 rgb(255 215 225 / 14%);
+  transition: border-color .25s, box-shadow .25s;
 }
-.project__image { align-self: start; overflow: hidden; background: var(--panel); }
-.detail img { box-shadow: 0 14px 30px -6px rgb(0 0 0 / 80%); }
+.project:hover::before {
+  border-color: rgb(255 150 175 / 45%);
+  box-shadow: 0 24px 60px -8px rgb(214 30 78 / 45%), inset 0 1px 0 rgb(255 215 225 / 30%);
+}
+.project__image { aspect-ratio: 8 / 5; align-self: start; border-radius: 6px; overflow: hidden; background: var(--panel); }
+.project__image, .detail img { box-shadow: 0 14px 30px -6px rgb(0 0 0 / 80%); }
 .detail { align-self: start; }
 .detail::before { inset: 56px -24px 56px; }
-.project__image img { height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .4s; }
+.project__image img { height: 100%; object-fit: cover; transition: transform .4s; }
 .mark { display: block; width: 34%; height: 100%; margin: auto; color: #fff; }
 .project__image:has(.mark) { background: #101114; }
-.project:hover .project__image img { transform: scale(1.03); }
-h3 { font-size: 22px; letter-spacing: -.01em; }
+.project:hover .project__image img { transform: scale(1.05); }
+h3 { font-size: 18px; }
 h3 a { text-decoration: none; }
 h3 a::after { content: ""; position: absolute; inset: 0; } /* натискається вся картка */
 .project:hover h3 a { color: var(--accent); }
@@ -201,13 +199,6 @@ h3 a::after { content: ""; position: absolute; inset: 0; } /* натискаєт
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
 .tags li { padding: 3px 12px; border-radius: 6px; background: var(--panel); color: var(--accent); font-size: 14px; }
-
-.project__text > p:not(.year) { margin-top: 4px; }
-.project .year { margin: 0; color: var(--text); }
-/* у списку технології звичайним рядком, без плашок */
-.project .tags { gap: 0; margin-top: 8px; }
-.project .tags li { padding: 0; background: none; color: var(--text); }
-.project .tags li + li::before { content: ",\00a0"; }
 
 .contacts { margin-top: 72px; }
 .contacts p { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
@@ -227,7 +218,9 @@ h3 a::after { content: ""; position: absolute; inset: 0; } /* натискаєт
   .page { display: flex; flex-direction: column; gap: 0; width: auto; max-width: 680px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 0 20px; }
   .intro { align-self: stretch; }
   .detail { align-self: stretch; }
-  .reach { position: static; margin-top: auto; padding: 0 0 24px; text-align: center; }
+  .reach { position: static; justify-items: center; margin-top: auto; padding: 0 0 24px; }
+  .reach a { padding: 8px 0; }
+  .reach span { min-width: 0; margin-right: 10px; }
   .intro { position: static; min-height: 0; padding: 60px 0 0; }
   .contact { position: absolute; top: 4px; left: 4px; }
   .logo { width: 230px; }
@@ -243,10 +236,9 @@ h3 a::after { content: ""; position: absolute; inset: 0; } /* натискаєт
   .detail::before { inset: 20px -14px 36px; }
 }
 @media (max-width: 560px) {
-  .panel.is-shown, .panel.is-leaving { gap: 52px 0; }
-  .panel .project { grid-column: 1 / -1; }
-  .panel .project .project__image { margin: 0 -20px; }
-  .panel .project h3 { font-size: 24px; }
+  .project { grid-template-columns: 1fr; gap: 16px; }
+  .menu { gap: 4px 20px; }
+  .menu a { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, .contact, .contact *, .menu a, .back svg { transition: none !important; animation: none !important; }

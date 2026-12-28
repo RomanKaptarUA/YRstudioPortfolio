@@ -1,5 +1,14 @@
     <footer class="reach">
-      <button type="button" aria-controls="contact-list"><%= t('howToContact') %></button>
+      <% studioContacts.filter((c) => ['telegram', 'whatsapp', 'email'].includes(c.type)).forEach((c) => { %>
+        <div>
+          <span><%= t(c.type) %></span>
+          <p>
+            <% c.links.forEach((link) => { %>
+              <a href="<%= link.url %>"<% if (link.url.startsWith('https:')) { %> target="_blank" rel="noopener"<% } %>><%= link.text %></a>
+            <% }) %>
+          </p>
+        </div>
+      <% }) %>
     </footer>
   </div>
 </body>

@@ -9,7 +9,7 @@
       <%= t('back') %>
     </a>
   </div>
-  <% if (project.image) { %><img src="<%= project.image %>" alt="<%= tr(project.title) %>"><% } %>
+  <% if (project.image) { %><img src="<%= project.image %>" alt="<%= tr(project.imageAlt) || `${t('screenshot')}: ${tr(project.title)}` %>"><% } %>
   <% if (project.year) { %><p class="year"><%= project.year %></p><% } %>
   <p><%= tr(project.description) || tr(project.summary) %></p>
   <%- include('../partials/tags', { tags: project.tags }) %>
