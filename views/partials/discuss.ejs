@@ -1,0 +1,18 @@
+<%# Вікно «Обговорити проєкт»: людина вибирає, куди написати (public/js/discuss.js) %>
+<%
+  const hello = encodeURIComponent(t('hello'));
+  const subject = encodeURIComponent(t('discuss'));
+  const discussUrl = ({ type, links }) =>
+    type === 'email'
+      ? `mailto:${links.map((l) => l.text).join(',')}?subject=${subject}&body=${hello}`
+      : `${links[0].url}?text=${hello}`;
+%>
+<dialog class="discuss" aria-labelledby="discuss-title">
+  <div class="discuss__head">
+    <h2 id="discuss-title"><%= t('discuss') %></h2>
+    <button class="discuss__close" type="button" aria-label="<%= t('close') %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <% studioContacts.filter((c) => ['telegram', 'whatsapp', 'email'].includes(c.type)).forEach((c) => { %>
+    <a href="<%= discussUrl(c) %>"<% if (c.type !== 'email') { %> target="_blank" rel="noopener"<% } %>><%- include('icon', { type: c.type }) %><%= t(c.type) %></a>
+  <% }) %>
+</dialog>

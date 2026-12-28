@@ -5,7 +5,7 @@
     <<%= tag %> class="brand"><a href="/"><%- include('logo') %></a></<%= tag %>>
     <p class="tagline"><%= t('tagline') %></p>
     <% if (locals.isHome && !current) { %>
-      <a class="cta" href="<%= studioContacts.find((c) => c.type === 'telegram').links[0].url %>" target="_blank" rel="noopener"><%= t('discuss') %></a>
+      <a class="cta" aria-haspopup="dialog" href="<%= studioContacts.find((c) => c.type === 'telegram').links[0].url %>" target="_blank" rel="noopener"><%= t('discuss') %></a>
     <% } %>
   </div>
   <div class="works">
