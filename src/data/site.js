@@ -4,8 +4,7 @@ export const site = { name: 'YRstudio' };
 export const categories = [
   { slug: '2d', label: '2D' },
   { slug: '3d', label: '3D' },
-  { slug: 'houses', label: { uk: 'Хати', ru: 'Дома', en: 'Houses' } },
-  { slug: 'cars', label: { uk: 'Авто', ru: 'Авто', en: 'Cars' } },
+  { slug: 'houses', label: { uk: 'Дім', ru: 'Дома', en: 'Houses' } },
 ];
 
 export const findCategory = (slug) => categories.find((c) => c.slug === slug);

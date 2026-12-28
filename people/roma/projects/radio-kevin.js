@@ -1,7 +1,7 @@
 // Назва файлу = адреса проєкту: /projects/radio-kevin
 export default {
   title: 'Radio Kevin',
-  category: '', // 2d, 3d, houses або cars
+  category: '2d', // 2d, 3d або houses
   year: 2026,
   summary: {
     uk: 'Онлайн-радіо з європейськими станціями. Обираєте країну, слухаєте її найпопулярніші станції, а інтерфейс переходить на її мову.',
