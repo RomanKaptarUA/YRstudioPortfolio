@@ -1,16 +1,17 @@
 <%- include('../partials/header') %>
-<%- include('../partials/intro', { isHome: true, current: category ? category.slug : '' }) %>
+<%- include('../partials/intro', { isHome: true, current }) %>
 
 <main id="content">
-  <div class="heading">
-    <h2><%= category ? tr(category.label) : t('allWorks') %></h2>
-    <% if (category) { %><a href="/"><%= t('showAll') %></a><% } %>
-  </div>
-
-  <% projects.forEach((project) => { %>
-    <%- include('../partials/project-card', { project }) %>
+  <%# Проєкти кожної вкладки. Показується лише відкрита, решту висуває public/js/panels.js %>
+  <% panels.forEach(({ category, projects }) => { %>
+    <section class="panel<%= category.slug === current ? ' is-shown is-pinned' : '' %>" data-panel="<%= category.slug %>">
+      <div class="heading"><h2><%= tr(category.label) %></h2></div>
+      <% projects.forEach((project) => { %>
+        <%- include('../partials/project-card', { project }) %>
+      <% }) %>
+      <% if (!projects.length) { %><p><%= t('empty') %></p><% } %>
+    </section>
   <% }) %>
-  <% if (!projects.length) { %><p><%= t('empty') %></p><% } %>
 
   <% if (contacts.length) { %>
     <section class="contacts">
@@ -21,4 +22,5 @@
     </section>
   <% } %>
 </main>
+<script src="/js/panels.js"></script>
 <%- include('../partials/footer') %>

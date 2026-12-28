@@ -1,8 +1,8 @@
 <article class="project">
   <div class="project__image">
-    <% if (project.image) { %><img src="<%= project.image %>" alt=""><% } else { %><%- include('mark') %><% } %>
+    <% if (project.cover) { %><img src="<%= project.cover %>" alt=""><% } else { %><%- include('mark') %><% } %>
   </div>
-  <div>
+  <div class="project__text">
     <h3><a href="/projects/<%= project.slug %>"><%= tr(project.title) %></a></h3>
     <% if (project.year) { %><p class="year"><%= project.year %></p><% } %>
     <p><%= tr(project.summary) %></p>

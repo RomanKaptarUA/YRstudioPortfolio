@@ -3,35 +3,49 @@ export const languages = [
   { code: 'en', label: 'EN', name: 'English' },
   { code: 'ru', label: 'RUS', name: 'Русский' },
   { code: 'uk', label: 'UA', name: 'Українська' },
+  { code: 'ms', label: 'MY', name: 'Bahasa Melayu' },
 ];
-export const defaultLanguage = 'uk';
+export const defaultLanguage = 'en';
 
 // Тексти інтерфейсу
 const texts = {
-  tagline: { uk: 'Портфоліо студії', ru: 'Портфолио студии', en: 'Studio portfolio' },
-  description: { uk: 'Роботи студії YRstudio.', ru: 'Работы студии YRstudio.', en: 'Works by YRstudio.' },
-  skip: { uk: 'Перейти до вмісту', ru: 'Перейти к содержимому', en: 'Skip to content' },
-  language: { uk: 'Мова', ru: 'Язык', en: 'Language' },
-  menu: { uk: 'Типи робіт', ru: 'Типы работ', en: 'Types of work' },
-  allWorks: { uk: 'Усі роботи', ru: 'Все работы', en: 'All works' },
-  showAll: { uk: 'Показати всі', ru: 'Показать все', en: 'Show all' },
-  empty: { uk: 'Тут поки немає робіт.', ru: 'Здесь пока нет работ.', en: 'No works here yet.' },
-  contacts: { uk: 'Контакти', ru: 'Контакты', en: 'Contacts' },
-  back: { uk: 'Назад', ru: 'Назад', en: 'Back' },
-  openSite: { uk: 'Відкрити сайт', ru: 'Открыть сайт', en: 'Open website' },
-  home: { uk: 'На головну', ru: 'На главную', en: 'Go to homepage' },
-  notFoundTitle: { uk: 'Сторінку не знайдено', ru: 'Страница не найдена', en: 'Page not found' },
-  notFoundText: { uk: 'Такої сторінки немає.', ru: 'Такой страницы нет.', en: 'This page does not exist.' },
-  errorTitle: { uk: 'Помилка', ru: 'Ошибка', en: 'Error' },
+  tagline: { uk: 'Портфоліо студії', ru: 'Портфолио студии', en: 'Studio portfolio', ms: 'Portfolio studio' },
+  description: { uk: 'Роботи студії YRstudio.', ru: 'Работы студии YRstudio.', en: 'Works by YRstudio.', ms: 'Karya YRstudio.' },
+  skip: { uk: 'Перейти до вмісту', ru: 'Перейти к содержимому', en: 'Skip to content', ms: 'Langkau ke kandungan' },
+  language: { uk: 'Мова', ru: 'Язык', en: 'Language', ms: 'Bahasa' },
+  menu: { uk: 'Типи робіт', ru: 'Типы работ', en: 'Types of work', ms: 'Jenis karya' },
+  ourProjects: { uk: 'Наші проєкти', ru: 'Наши проекты', en: 'Our projects', ms: 'Projek kami' },
+  empty: { uk: 'Тут поки немає робіт.', ru: 'Здесь пока нет работ.', en: 'No works here yet.', ms: 'Belum ada karya di sini.' },
+  contacts: { uk: 'Контакти', ru: 'Контакты', en: 'Contacts', ms: 'Hubungi kami' },
+  howToContact: {
+    uk: "Як з нами зв'язатися:",
+    ru: 'Как с нами связаться:',
+    en: 'How to contact us:',
+    ms: 'Cara menghubungi kami:',
+  },
+  phone: { uk: 'Телефон', ru: 'Телефон', en: 'Phone', ms: 'Telefon' },
+  email: { uk: 'Пошта', ru: 'Почта', en: 'Email', ms: 'E-mel' },
+  whatsapp: 'WhatsApp',
+  telegram: 'Telegram',
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  back: { uk: 'Назад', ru: 'Назад', en: 'Back', ms: 'Kembali' },
+  openSite: { uk: 'Відкрити сайт', ru: 'Открыть сайт', en: 'Open website', ms: 'Buka laman web' },
+  openBot: { uk: 'Відкрити в Telegram', ru: 'Открыть в Telegram', en: 'Open in Telegram', ms: 'Buka di Telegram' },
+  home: { uk: 'На головну', ru: 'На главную', en: 'Go to homepage', ms: 'Ke laman utama' },
+  notFoundTitle: { uk: 'Сторінку не знайдено', ru: 'Страница не найдена', en: 'Page not found', ms: 'Halaman tidak ditemui' },
+  notFoundText: { uk: 'Такої сторінки немає.', ru: 'Такой страницы нет.', en: 'This page does not exist.', ms: 'Halaman ini tidak wujud.' },
+  errorTitle: { uk: 'Помилка', ru: 'Ошибка', en: 'Error', ms: 'Ralat' },
   errorText: {
     uk: 'Щось пішло не так. Спробуйте пізніше.',
     ru: 'Что-то пошло не так. Попробуйте позже.',
     en: 'Something went wrong. Please try again later.',
+    ms: 'Ada masalah berlaku. Sila cuba lagi nanti.',
   },
 };
 
-// Значення може бути рядком (однаковий для всіх мов) або { uk, ru, en }.
-// Якщо перекладу немає, показується українська, а без неї — будь-яка наявна.
+// Значення може бути рядком (однаковий для всіх мов) або { uk, ru, en, ms }.
+// Якщо перекладу немає, показується англійська, а без неї — будь-яка наявна.
 export function translate(value, language) {
   if (value === null || typeof value !== 'object') return value ?? '';
   return value[language] || value[defaultLanguage] || Object.values(value).find(Boolean) || '';
@@ -39,26 +53,16 @@ export function translate(value, language) {
 
 const codes = languages.map((l) => l.code);
 
-// Спершу збережений вибір, потім мова браузера ("en-US,en;q=0.9,uk;q=0.8": більше q важливіше).
+// Мова, яку людина вибрала перемикачем (public/js/lang.js), інакше англійська.
 // На Cloudflare цю саму функцію викликає functions/_middleware.js.
-export function detectLanguage(cookie, acceptLanguage) {
-  const saved = /(?:^|;\s*)lang=([a-z]+)/.exec(cookie ?? '')?.[1];
-  if (codes.includes(saved)) return saved;
-
-  const [best] = (acceptLanguage ?? '')
-    .split(',')
-    .map((item) => {
-      const [tag, q = '1'] = item.trim().toLowerCase().split(/\s*;\s*q=/);
-      return { code: tag.split('-')[0], q: Number(q) };
-    })
-    .filter(({ code, q }) => codes.includes(code) && q > 0)
-    .sort((a, b) => b.q - a.q);
-  return best?.code ?? defaultLanguage;
+export function detectLanguage(cookie) {
+  const saved = /(?:^|;\s*)language=([a-z]+)/.exec(cookie ?? '')?.[1];
+  return codes.includes(saved) ? saved : defaultLanguage;
 }
 
 // Додає в шаблони lang, t('ключ') для інтерфейсу і tr(значення) для даних
 export function i18n(req, res, next) {
-  const lang = detectLanguage(req.headers.cookie, req.headers['accept-language']);
+  const lang = detectLanguage(req.headers.cookie);
   res.locals.lang = lang;
   res.locals.languages = languages;
   res.locals.t = (key) => translate(texts[key], lang);

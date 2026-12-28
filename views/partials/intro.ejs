@@ -5,9 +5,12 @@
     <<%= tag %> class="brand"><a href="/"><%- include('logo') %></a></<%= tag %>>
     <p class="tagline"><%= t('tagline') %></p>
   </div>
-  <nav class="menu" aria-label="<%= t('menu') %>">
-    <% categories.forEach((c) => { %>
-      <a href="/works/<%= c.slug %>"<% if (c.slug === current) { %> aria-current="true"<% } %>><%= tr(c.label) %></a>
-    <% }) %>
-  </nav>
+  <div class="works">
+    <p class="works__title"><%= t('ourProjects') %></p>
+    <nav class="menu" aria-label="<%= t('menu') %>">
+      <% categories.forEach((c) => { %>
+        <a href="/works/<%= c.slug %>" data-slug="<%= c.slug %>"<% if (c.slug === current) { %> aria-current="true"<% } %>><%= tr(c.label) %></a>
+      <% }) %>
+    </nav>
+  </div>
 </header>
