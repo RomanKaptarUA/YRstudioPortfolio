@@ -11,5 +11,5 @@ export default {
   description: '',
   image: 'apartment-concept.webp',
   tags: ['JavaScript', 'Three.js', '3D'],
-  link: '',
+  link: 'https://romankaptarua.github.io/mydim/',
 };

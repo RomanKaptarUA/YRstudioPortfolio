@@ -11,5 +11,5 @@ export default {
   description: '',
   image: 'vwcatalog.webp',
   tags: ['JavaScript', 'Node.js', 'Express'],
-  link: '',
+  link: 'https://romankaptarua.github.io/wheelcatalog1/',
 };
