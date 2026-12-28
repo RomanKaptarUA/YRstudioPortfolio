@@ -3,12 +3,18 @@
 
 <main id="content">
   <%# Проєкти кожної вкладки. На головній спершу вибрані роботи. Решту висуває public/js/panels.js %>
-  <% panels.forEach(({ slug, label, projects }) => { %>
+  <% panels.forEach(({ slug, label, projects, others = [] }) => { %>
     <section class="panel<%= slug === (current || 'featured') ? ' is-shown is-pinned' : '' %>" data-panel="<%= slug %>">
       <div class="heading"><h2><%= tr(label) %></h2></div>
       <% projects.forEach((project) => { %>
         <%- include('../partials/project-card', { project }) %>
       <% }) %>
+      <% if (others.length) { %>
+        <div class="heading"><h2><%= t('otherWorks') %></h2></div>
+        <% others.forEach((project) => { %>
+          <%- include('../partials/project-card', { project }) %>
+        <% }) %>
+      <% } %>
       <% if (!projects.length) { %><p><%= t('empty') %></p><% } %>
     </section>
   <% }) %>
@@ -23,4 +29,8 @@
   <% } %>
 </main>
 <script src="/js/panels.js"></script>
+<% if (!current) { %>
+  <%- include('../partials/discuss') %>
+  <script src="/js/discuss.js"></script>
+<% } %>
 <%- include('../partials/footer') %>

@@ -18,6 +18,7 @@ const featuredPanel = {
     if (!project) throw new Error(`src/data/site.js: у featured немає проєкту "${slug}".`);
     return project;
   }),
+  others: projects.filter((p) => !featured.projects.includes(p.slug)),
 };
 
 router.get('/', (req, res) => {
