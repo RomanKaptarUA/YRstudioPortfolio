@@ -1,7 +1,7 @@
 // Назва файлу = адреса проєкту: /projects/forno
 export default {
   title: { uk: 'Піцерія Forno', ru: 'Пиццерия Forno', en: 'Forno pizzeria' },
-  category: '', // 2d, 3d, houses або cars
+  category: '2d', // 2d, 3d або houses
   year: 2026,
   summary: {
     uk: 'Демо-сайт італійської піцерії: меню з фільтрами, комбо-набори, кошик і форма замовлення, англійською та українською.',
