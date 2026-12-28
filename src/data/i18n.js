@@ -68,16 +68,23 @@ export function translate(value, language) {
 
 const codes = languages.map((l) => l.code);
 
-// Мова, яку людина вибрала перемикачем (public/js/lang.js), інакше англійська.
+// Мова сторінки: 1) вибір перемикачем (public/js/lang.js), 2) країна UA, 3) українська мова браузера,
+// 4) англійська. Визначену мову ніде не зберігаємо, щоб не сплутати її з вибором людини.
 // На Cloudflare цю саму функцію викликає functions/_middleware.js.
-export function detectLanguage(cookie) {
+export function detectLanguage({ cookie, country, acceptLanguage }) {
   const saved = /(?:^|;\s*)language=([a-z]+)/.exec(cookie ?? '')?.[1];
-  return codes.includes(saved) ? saved : defaultLanguage;
+  if (codes.includes(saved)) return saved;
+  if (country === 'UA' || /^\s*uk\b/i.test(acceptLanguage ?? '')) return 'uk';
+  return defaultLanguage;
 }
 
 // Додає в шаблони lang, t('ключ') для інтерфейсу і tr(значення) для даних
 export function i18n(req, res, next) {
-  const lang = detectLanguage(req.headers.cookie);
+  const lang = detectLanguage({
+    cookie: req.headers.cookie,
+    country: req.headers['cf-ipcountry'], // локально країни немає
+    acceptLanguage: req.headers['accept-language'],
+  });
   res.locals.lang = lang;
   res.locals.languages = languages;
   res.locals.t = (key) => translate(texts[key], lang);

@@ -3,7 +3,11 @@
 import { defaultLanguage, detectLanguage } from '../src/data/i18n.js';
 
 async function findPage({ request, env, next }) {
-  const lang = detectLanguage(request.headers.get('cookie'));
+  const lang = detectLanguage({
+    cookie: request.headers.get('cookie'),
+    country: request.cf?.country ?? request.headers.get('cf-ipcountry'),
+    acceptLanguage: request.headers.get('accept-language'),
+  });
   if (lang === defaultLanguage) return next();
 
   const url = new URL(request.url);
@@ -16,7 +20,7 @@ async function findPage({ request, env, next }) {
 export async function onRequest(context) {
   const page = await findPage(context);
   const response = new Response(page.body, page);
-  // Як і в src/app.js: мова залежить від вибору людини, тому браузер не зберігає сторінки
+  // Як і в src/app.js: мова залежить від людини й країни, тому сторінки ніде не кешуються
   response.headers.set('Cache-Control', 'no-store');
   return response;
 }
