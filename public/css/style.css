@@ -123,10 +123,21 @@ main { position: relative; z-index: 0; padding: 80px 0; }
 .discuss a svg { flex: none; width: 34px; }
 
 /* ===== Контакти внизу ===== */
-.reach { position: fixed; z-index: 1; bottom: 22px; left: calc(max(0px, (100vw - 1240px) / 2) + 40px); display: grid; justify-items: start; }
-.reach div { display: flex; align-items: center; font-size: 15px; text-shadow: 0 1px 8px #000; }
-.reach a { display: block; padding: 3px 0; font-weight: 600; text-decoration: none; }
+.reach i, .contact i { font-style: normal; font-weight: 400; color: var(--text); }
+.reach i { font-size: 17px; line-height: 1; font-weight: 600; color: var(--accent); }
+.reach { position: fixed; z-index: 1; bottom: 12px; left: 12px; padding: 10px 18px 10px 16px; border-radius: 12px; background: #0b0205; /* текст на одній лінії з «Контакти» вгорі */ display: grid; justify-items: start; }
+.reach div { display: flex; align-items: baseline; font-size: 15px; }
+.reach a { display: block; padding: 3px 0; line-height: 24px; font-weight: 600; text-decoration: none; }
 .reach span { min-width: 82px; color: var(--text); }
+
+/* де вистачає місця: зліва номер і Telegram, справа пошта */
+@media (min-width: 1200px), (min-width: 600px) and (max-width: 900px) {
+  .reach { grid-template-columns: auto auto; column-gap: 28px; }
+  .reach div { font-size: 14px; }
+  .reach div:nth-child(1), .reach div:nth-child(2) { grid-column: 1; justify-self: start; }
+  .reach div:nth-child(3) { grid-area: 1 / 2 / span 2; }
+  .reach span { min-width: 76px; }
+}
 
 /* ===== Ліва частина ===== */
 .intro {
@@ -179,8 +190,9 @@ h2 { font-size: 20px; }
 
 .project { position: relative; z-index: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
 .project + .project { margin-top: 48px; }
-/* «Інші роботи» на головній */
-.project + .heading { margin-top: 64px; }
+/* «Інші роботи» на головній. На телефоні вони за кнопкою, стилі в кінці файлу */
+.others { margin-top: 64px; }
+.more { display: none; }
 /* темне скло під карткою, розмітку не зсуває */
 .project::before, .detail::before {
   content: "";
@@ -231,10 +243,12 @@ h3 a::after { content: ""; position: absolute; inset: 0; } /* натискаєт
 @media (max-width: 900px) {
   .page { display: flex; flex-direction: column; gap: 0; width: auto; max-width: 680px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 0 20px; }
   .intro { align-self: stretch; }
+  .others.is-short { margin-top: 40px; }
+  .others.is-short > :not(.more) { display: none; }
+  .others.is-short > .more { display: block; width: calc(100% + 32px); margin: 0 -16px; padding: 15px; border: 1px solid var(--accent); border-radius: 12px; background: none; color: var(--ink); font: 700 16px/1.4 "Manrope", sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
   .detail { align-self: stretch; }
-  .reach { position: static; justify-items: center; margin-top: auto; padding: 0 0 24px; }
+  .reach { position: static; justify-content: start; margin: auto -14px 12px; padding: 8px 14px; }
   .reach a { padding: 8px 0; }
-  .reach span { min-width: 0; margin-right: 10px; }
   .intro { position: static; min-height: 0; padding: 60px 0 0; }
   .contact { position: absolute; top: 4px; left: 4px; }
   .logo { width: 230px; }
