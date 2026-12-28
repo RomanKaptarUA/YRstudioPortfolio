@@ -11,5 +11,5 @@ export default {
   description: '',
   image: 'audi-r8.webp',
   tags: ['JavaScript', 'model-viewer', '3D'],
-  link: '',
+  link: 'https://romankaptarua.github.io/r8demonstration/',
 };
