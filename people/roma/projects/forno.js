@@ -19,5 +19,5 @@ export default {
     ms: 'Sepotong piza dengan zaitun dan lada hijau',
   },
   tags: ['JavaScript', 'Node.js', 'CSS'],
-  link: '',
+  link: 'https://romankaptarua.github.io/pizzarestourantinukraine/',
 };

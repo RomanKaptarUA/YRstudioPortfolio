@@ -19,5 +19,5 @@ export default {
     ms: 'Radio putih pada latar biru',
   },
   tags: ['JavaScript', 'Node.js', 'Radio Browser API'],
-  link: '',
+  link: 'https://romankaptarua.github.io/radioprog/',
 };
