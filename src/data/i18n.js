@@ -35,6 +35,7 @@ const texts = {
   menu: { uk: 'Типи робіт', ru: 'Типы работ', en: 'Types of work', ms: 'Jenis karya' },
   ourProjects: { uk: 'Наші проєкти', ru: 'Наши проекты', en: 'Our projects', ms: 'Projek kami' },
   otherWorks: { uk: 'Інші роботи', ru: 'Другие работы', en: 'More works', ms: 'Karya lain' },
+  seeMore: { uk: 'Показати ще', ru: 'Показать ещё', en: 'See more', ms: 'Lihat lagi' },
   empty: { uk: 'Тут поки немає робіт.', ru: 'Здесь пока нет работ.', en: 'No works here yet.', ms: 'Belum ada karya di sini.' },
   contacts: { uk: 'Контакти', ru: 'Контакты', en: 'Contacts', ms: 'Hubungi kami' },
   phone: { uk: 'Телефон', ru: 'Телефон', en: 'Phone', ms: 'Telefon' },

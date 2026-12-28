@@ -1,10 +1,10 @@
     <footer class="reach">
-      <% studioContacts.filter((c) => ['telegram', 'whatsapp', 'email'].includes(c.type)).forEach((c) => { %>
+      <% ['whatsapp', 'telegram', 'email'].map((type) => studioContacts.find((c) => c.type === type)).filter(Boolean).forEach((c) => { %>
         <div>
-          <span><%= t(c.type) %></span>
+          <% if (c.type !== 'email') { %><span><%= t(c.type) %></span><% } %>
           <p>
             <% c.links.forEach((link) => { %>
-              <a href="<%= link.url %>"<% if (link.url.startsWith('https:')) { %> target="_blank" rel="noopener"<% } %>><%= link.text %></a>
+              <a href="<%= link.url %>"<% if (link.url.startsWith('https:')) { %> target="_blank" rel="noopener"<% } %>><%= link.text %><% if (link.who) { %><i> ~ <%= tr(link.who) %></i><% } %></a>
             <% }) %>
           </p>
         </div>

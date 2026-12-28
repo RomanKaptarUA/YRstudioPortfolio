@@ -10,10 +10,14 @@
         <%- include('../partials/project-card', { project }) %>
       <% }) %>
       <% if (others.length) { %>
-        <div class="heading"><h2><%= t('otherWorks') %></h2></div>
-        <% others.forEach((project) => { %>
-          <%- include('../partials/project-card', { project }) %>
-        <% }) %>
+        <%# На телефоні public/js/more.js ховає ці роботи за кнопкою «Показати ще» %>
+        <div class="others">
+          <button class="more" type="button"><%= t('seeMore') %></button>
+          <div class="heading"><h2><%= t('otherWorks') %></h2></div>
+          <% others.forEach((project) => { %>
+            <%- include('../partials/project-card', { project }) %>
+          <% }) %>
+        </div>
       <% } %>
       <% if (!projects.length) { %><p><%= t('empty') %></p><% } %>
     </section>
@@ -32,5 +36,6 @@
 <% if (!current) { %>
   <%- include('../partials/discuss') %>
   <script src="/js/discuss.js"></script>
+  <script src="/js/more.js"></script>
 <% } %>
 <%- include('../partials/footer') %>

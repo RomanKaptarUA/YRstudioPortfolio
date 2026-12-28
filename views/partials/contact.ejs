@@ -9,7 +9,7 @@
           <div>
             <small><%= t(c.type) %></small>
             <% c.links.forEach((link) => { %>
-              <a href="<%= link.url %>"<% if (link.url.startsWith('https:')) { %> target="_blank" rel="noopener"<% } %>><%= link.text %></a>
+              <a href="<%= link.url %>"<% if (link.url.startsWith('https:')) { %> target="_blank" rel="noopener"<% } %>><%= link.text %><% if (link.who) { %><i> ~ <%= tr(link.who) %></i><% } %></a>
             <% }) %>
           </div>
         </li>

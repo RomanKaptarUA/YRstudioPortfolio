@@ -21,12 +21,15 @@ export const featured = {
 export const findCategory = (slug) => categories.find((c) => c.slug === slug);
 
 // Контакти в кутку сайту: [тип, значення]. Типи: phone, whatsapp, email, telegram, instagram, tiktok (імена без @)
+// Третє значення: чий контакт (необов'язково)
+const roma = { uk: 'Рома', ru: 'Рома', en: 'Roma', ms: 'Roma' };
+const yura = { uk: 'Юра', ru: 'Юра', en: 'Yura', ms: 'Yura' };
 const contacts = [
-  ['telegram', 'Roman_Kptr'],
-  ['whatsapp', '+60 19 788 6077'],
-  ['phone', '+60 19 788 6077'],
-  ['email', 'romankaptar82@gmail.com'],
+  ['telegram', 'Roman_Kptr', roma],
+  ['whatsapp', '+60 19 788 6077', yura],
+  ['phone', '+60 19 788 6077', yura],
   ['email', 'yuriy.hlukhaniuk@gmail.com'],
+  ['email', 'romankaptar82@gmail.com'],
 ];
 
 const contactUrls = {
@@ -44,7 +47,8 @@ export const studioContacts = contactTypes.map((type) => ({
   type,
   links: contacts
     .filter((contact) => contact[0] === type)
-    .map(([, value]) => ({
+    .map(([, value, who = '']) => ({
+      who,
       text: ['phone', 'whatsapp', 'email'].includes(type) ? value : `@${value}`,
       url: contactUrls[type](value),
     })),
