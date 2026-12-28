@@ -27,6 +27,10 @@ app.use((req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
+app.use((req, res, next) => {
+  res.locals.pageUrl = site.url + req.path;
+  next();
+});
 app.use('/', pagesRouter);
 
 app.use((req, res) => {

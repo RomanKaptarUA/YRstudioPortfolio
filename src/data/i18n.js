@@ -9,20 +9,26 @@ export const defaultLanguage = 'en';
 
 // Тексти інтерфейсу
 const texts = {
-  tagline: { uk: 'Портфоліо студії', ru: 'Портфолио студии', en: 'Studio portfolio', ms: 'Portfolio studio' },
-  description: { uk: 'Роботи студії YRstudio.', ru: 'Работы студии YRstudio.', en: 'Works by YRstudio.', ms: 'Karya YRstudio.' },
+  tagline: {
+    uk: 'Робимо сайти, 3D-презентації та Telegram-ботів для бізнесу',
+    ru: 'Делаем сайты, 3D-презентации и Telegram-ботов для бизнеса',
+    en: 'We build websites, 3D presentations and Telegram bots for business',
+    ms: 'Kami membina laman web, persembahan 3D dan bot Telegram untuk perniagaan',
+  },
+  description: {
+    uk: 'YRstudio робить сайти для бізнесу, інтерактивні 3D-презентації та Telegram-ботів. Перегляньте роботи й обговоріть свій проєкт у Telegram.',
+    ru: 'YRstudio делает сайты для бизнеса, интерактивные 3D-презентации и Telegram-ботов. Посмотрите работы и обсудите свой проект в Telegram.',
+    en: 'YRstudio builds business websites, interactive 3D presentations and Telegram bots. See our work and discuss your project in Telegram.',
+    ms: 'YRstudio membina laman web perniagaan, persembahan 3D interaktif dan bot Telegram. Lihat karya kami dan bincangkan projek anda di Telegram.',
+  },
+  discuss: { uk: 'Обговорити проєкт', ru: 'Обсудить проект', en: 'Discuss a project', ms: 'Bincangkan projek' },
+  screenshot: { uk: 'Скриншот проєкту', ru: 'Скриншот проекта', en: 'Project screenshot', ms: 'Tangkapan skrin projek' },
   skip: { uk: 'Перейти до вмісту', ru: 'Перейти к содержимому', en: 'Skip to content', ms: 'Langkau ke kandungan' },
   language: { uk: 'Мова', ru: 'Язык', en: 'Language', ms: 'Bahasa' },
   menu: { uk: 'Типи робіт', ru: 'Типы работ', en: 'Types of work', ms: 'Jenis karya' },
   ourProjects: { uk: 'Наші проєкти', ru: 'Наши проекты', en: 'Our projects', ms: 'Projek kami' },
   empty: { uk: 'Тут поки немає робіт.', ru: 'Здесь пока нет работ.', en: 'No works here yet.', ms: 'Belum ada karya di sini.' },
   contacts: { uk: 'Контакти', ru: 'Контакты', en: 'Contacts', ms: 'Hubungi kami' },
-  howToContact: {
-    uk: "Як з нами зв'язатися:",
-    ru: 'Как с нами связаться:',
-    en: 'How to contact us:',
-    ms: 'Cara menghubungi kami:',
-  },
   phone: { uk: 'Телефон', ru: 'Телефон', en: 'Phone', ms: 'Telefon' },
   email: { uk: 'Пошта', ru: 'Почта', en: 'Email', ms: 'E-mel' },
   whatsapp: 'WhatsApp',

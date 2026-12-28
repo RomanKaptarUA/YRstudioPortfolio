@@ -1,20 +1,32 @@
-export const site = { name: 'YRstudio' };
+// url потрібна для повних адрес у прев'ю посилань
+export const site = { name: 'YRstudio', url: 'https://yrstudioportfolio.pages.dev' };
 
 // Пункти меню. slug пишеться в полі category проєкту.
 export const categories = [
-  { slug: '2d', label: '2D' },
-  { slug: '3d', label: '3D' },
-  { slug: 'telegram-bots', label: 'Telegram Bots' },
+  { slug: '2d', label: { uk: 'Сайти', ru: 'Сайты', en: 'Websites', ms: 'Laman web' } },
+  { slug: '3d', label: { uk: '3D-сайти', ru: '3D-сайты', en: '3D websites', ms: 'Laman web 3D' } },
+  {
+    slug: 'telegram-bots',
+    label: { uk: 'Telegram-боти', ru: 'Telegram-боты', en: 'Telegram bots', ms: 'Bot Telegram' },
+  },
 ];
+
+// Роботи на головній: назви файлів проєктів
+export const featured = {
+  slug: 'featured',
+  label: { uk: 'Вибрані роботи', ru: 'Избранные работы', en: 'Selected works', ms: 'Karya pilihan' },
+  projects: ['apartment-concept', 'car-service', 'nmt-mentor-bot'],
+};
 
 export const findCategory = (slug) => categories.find((c) => c.slug === slug);
 
 // Контакти в кутку сайту: [тип, значення]. Типи: phone, whatsapp, email, telegram, instagram, tiktok (імена без @)
 const contacts = [
-  ['phone', '+60 19 788 6077'],
+  ['telegram', 'Roman_Kptr'],
   ['whatsapp', '+60 19 788 6077'],
+  ['phone', '+60 19 788 6077'],
   ['email', 'romankaptar82@gmail.com'],
-  ['email', 'romankaptar10@icloud.com'],
+  ['email', 'yuriy.hlukhaniuk@gmail.com'],
 ];
 
 const contactUrls = {
