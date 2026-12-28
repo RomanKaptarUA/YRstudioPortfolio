@@ -13,7 +13,21 @@ npm install
 npm run dev
 ```
 
-Сайт відкриється на http://localhost:3000. Для продакшену: `npm start`. Порт змінюється змінною `PORT`.
+Сайт відкриється на http://localhost:3000. Порт змінюється змінною `PORT`. `npm start` запускає те саме без автоматичного перезапуску.
+
+## Публікація
+
+Сайт у мережі працює на Cloudflare Pages. Після кожного merge в `main` Cloudflare сам складає й оновлює його. Налаштування проєкту в Cloudflare:
+
+| Поле | Значення |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+`npm run build` зберігає всі сторінки трьома мовами в папку `dist/`. У Git вона не потрапляє, запускати команду вручну не потрібно.
+
+Якщо сайт не оновився, відкрийте в Cloudflare журнал останньої публікації: там написано, що виправити. Наприклад, для Cloudflare `Shop.webp` і `shop.webp` різні файли, хоча на Windows і Mac це той самий.
 
 ## Хто що редагує
 
@@ -21,7 +35,7 @@ npm run dev
 | --- | --- |
 | `people/roma/` | Тільки Рома |
 | `people/yura/` | Тільки Юра |
-| `src/`, `views/`, `public/`, `package.json` | Спільне: спершу домовтеся, хто змінює |
+| `src/`, `views/`, `public/`, `functions/`, `package.json` | Спільне: спершу домовтеся, хто змінює |
 
 У кожного в папці:
 
@@ -72,10 +86,12 @@ git push -u origin HEAD
 src/
   server.js          запуск сервера
   app.js             налаштування Express
+  build.js           складає готовий сайт для Cloudflare
   routes/pages.js    маршрути
   data/site.js       назва сайту й пункти меню
   data/i18n.js       мови й тексти інтерфейсу
   data/content.js    збирає проєкти, контакти й зображення з people/
 views/               шаблони сторінок
 public/              стилі та іконка
+functions/           вибір мови на Cloudflare
 ```

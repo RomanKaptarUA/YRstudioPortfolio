@@ -39,16 +39,26 @@ export function translate(value, language) {
 
 const codes = languages.map((l) => l.code);
 
-// Спершу збережений вибір, потім мова браузера
-function detect(req) {
-  const saved = /(?:^|;\s*)lang=([a-z]+)/.exec(req.headers.cookie ?? '')?.[1];
+// Спершу збережений вибір, потім мова браузера ("en-US,en;q=0.9,uk;q=0.8": більше q важливіше).
+// На Cloudflare цю саму функцію викликає functions/_middleware.js.
+export function detectLanguage(cookie, acceptLanguage) {
+  const saved = /(?:^|;\s*)lang=([a-z]+)/.exec(cookie ?? '')?.[1];
   if (codes.includes(saved)) return saved;
-  return req.acceptsLanguages(defaultLanguage, ...codes) || defaultLanguage;
+
+  const [best] = (acceptLanguage ?? '')
+    .split(',')
+    .map((item) => {
+      const [tag, q = '1'] = item.trim().toLowerCase().split(/\s*;\s*q=/);
+      return { code: tag.split('-')[0], q: Number(q) };
+    })
+    .filter(({ code, q }) => codes.includes(code) && q > 0)
+    .sort((a, b) => b.q - a.q);
+  return best?.code ?? defaultLanguage;
 }
 
 // Додає в шаблони lang, t('ключ') для інтерфейсу і tr(значення) для даних
 export function i18n(req, res, next) {
-  const lang = detect(req);
+  const lang = detectLanguage(req.headers.cookie, req.headers['accept-language']);
   res.locals.lang = lang;
   res.locals.languages = languages;
   res.locals.t = (key) => translate(texts[key], lang);
