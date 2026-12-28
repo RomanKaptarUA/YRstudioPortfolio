@@ -4,7 +4,7 @@
 <main id="content" class="detail">
   <div class="heading">
     <h1><%= tr(project.title) %></h1>
-    <a class="back" href="/">
+    <a class="back" href="<%= project.category ? `/works/${project.category}` : '/' %>">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
       <%= t('back') %>
     </a>
@@ -14,7 +14,7 @@
   <p><%= tr(project.description) || tr(project.summary) %></p>
   <%- include('../partials/tags', { tags: project.tags }) %>
   <% if (project.link) { %>
-    <p><a href="<%= project.link %>" target="_blank" rel="noopener"><%= t('openSite') %></a></p>
+    <p><a href="<%= project.link %>" target="_blank" rel="noopener"><%= t(project.link.startsWith('https://t.me/') ? 'openBot' : 'openSite') %></a></p>
   <% } %>
 </main>
 <script src="/js/back.js"></script>

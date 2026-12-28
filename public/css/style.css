@@ -10,8 +10,9 @@
 }
 
 /* ===== Базові стилі ===== */
+html { overflow-x: clip; } /* проєкти виїжджають з-за правого краю */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Manrope", system-ui, sans-serif; }
+body { margin: 0; cursor: default; background: var(--bg); color: var(--text); font: 16px/1.6 "Manrope", system-ui, sans-serif; }
 img { display: block; width: 100%; height: auto; }
 h1, h2, h3, p, ul { margin: 0; }
 h1, h2, h3 { color: var(--ink); line-height: 1.25; }
@@ -25,7 +26,8 @@ a:hover { color: var(--accent); }
 /* ===== Фон: світло з-за перлин, тіні, зерно ===== */
 .backdrop {
   position: fixed;
-  inset: 0;
+  inset: 0 auto 0 0;
+  width: 100vw;
   z-index: -1;
   overflow: hidden;
   background: linear-gradient(#14040a, #36091a 45%, #6b0f2b 80%, #7d1231);
@@ -70,8 +72,9 @@ a:hover { color: var(--accent); }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 64px;
-  max-width: 1240px;
-  margin: 0 auto;
+  /* ширина від 100vw, щоб сторінка не стрибала, коли з'являється смуга прокрутки */
+  width: min(100vw, 1240px);
+  margin-left: max(0px, (100vw - 1240px) / 2);
   padding: 0 40px;
 }
 main { position: relative; z-index: 0; padding: 80px 0; }
@@ -82,6 +85,35 @@ main { position: relative; z-index: 0; padding: 80px 0; }
 .lang button { min-width: 44px; height: 40px; padding: 0 10px; border: 0; background: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .lang button:hover { color: #fff; }
 .lang button[aria-pressed="true"] { color: #fff; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* ===== Контакти: напис у кутку, під ним панель ===== */
+.contact { position: fixed; z-index: 2; top: 8px; left: 12px; width: 130px; height: 40px; overflow: hidden; border-radius: 12px; transition: width .35s cubic-bezier(.2, .8, .2, 1), height .35s cubic-bezier(.2, .8, .2, 1), background .2s; }
+.contact__button { position: relative; height: 40px; padding: 0 16px; border: 0; background: none; color: var(--ink); font: 600 14px/1.6 "Manrope", sans-serif; cursor: pointer; }
+.contact__button:focus-visible { outline-offset: -4px; }
+.contact svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.contact__list { width: min(330px, 100vw - 24px); padding: 4px 10px; visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
+.contact ul { display: grid; gap: 6px; padding: 0; list-style: none; }
+.contact li { position: relative; display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 7px 12px; border-radius: 10px; background: rgb(255 255 255 / 7%); transition: background .2s; }
+.contact li a { display: block; width: max-content; margin: 0 -8px; padding: 0 8px; border-radius: 6px; font-weight: 600; line-height: 22px; text-decoration: none; white-space: nowrap; transition: background .2s; }
+.contact li a:hover { color: #fff; }
+/* один контакт: натискається весь блок; кілька: кожен окремо */
+.contact li a:only-of-type::after { content: ""; position: absolute; inset: 0; }
+.contact li:has(a:only-of-type):hover, .contact li a:not(:only-of-type):hover { background: var(--panel); }
+.contact li a + a { margin-top: 6px; }
+.contact li svg { flex: none; width: 22px; color: var(--accent); }
+.contact small { display: block; font-size: 12px; line-height: 18px; color: var(--quiet); }
+.contact.is-open { width: min(330px, 100vw - 24px); height: calc(48px + var(--rows) * 60px + var(--extra) * 28px); background: #0b0205; }
+.contact.is-open .contact__list { visibility: visible; opacity: 1; transition: opacity .25s .12s, visibility 0s .08s; }
+@media (hover: hover) {
+  .contact:hover { width: min(330px, 100vw - 24px); height: calc(48px + var(--rows) * 60px + var(--extra) * 28px); background: #0b0205; }
+  .contact:hover .contact__button { pointer-events: none; }
+  .contact:hover .contact__list { visibility: visible; opacity: 1; transition: opacity .25s .12s, visibility 0s .08s; }
+}
+
+/* ===== Напис унизу, що відкриває контакти ===== */
+.reach { position: fixed; z-index: 1; bottom: 26px; left: calc(max(0px, (100vw - 1240px) / 2) + 40px); }
+.reach button { padding: 10px 0; border: 0; background: none; color: var(--ink); font: 400 13px/1.6 "Unbounded", "Manrope", sans-serif; letter-spacing: .04em; text-align: left; text-shadow: 0 2px 10px #000; cursor: pointer; transition: color .2s; }
+.reach button:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
 
 /* ===== Ліва частина ===== */
 .intro {
@@ -98,31 +130,52 @@ main { position: relative; z-index: 0; padding: 80px 0; }
 .logo { width: 290px; max-width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 60%)); }
 .tagline { margin-top: 20px; font-size: 18px; }
 
-.menu { display: grid; gap: 6px; margin: auto; padding-bottom: 72px; }
+.works { position: relative; margin: auto; padding-bottom: 72px; }
+.works__title { position: absolute; right: calc(100% + 44px); top: calc(50% - 36px); translate: 0 -50%; width: min-content; font: 400 12px/1.7 "Unbounded", "Manrope", sans-serif; letter-spacing: .14em; text-align: right; text-transform: uppercase; color: var(--accent); }
+.menu { display: grid; gap: 6px; }
 .menu a {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 8px 0;
+  padding: 8px 28px 8px 0; /* місце, на яке подовжується риска */
   color: var(--text);
   font-size: 18px;
   font-weight: 700;
   text-decoration: none;
+  transition: padding .2s;
 }
 .menu a::before { content: ""; width: 32px; height: 2px; background: var(--quiet); transition: width .2s; }
-.menu a:hover, .menu a[aria-current] { color: var(--ink); }
+.menu a:hover, .menu a[aria-current] { padding-right: 0; color: var(--ink); }
 .menu a:hover::before, .menu a[aria-current]::before { width: 60px; background: var(--accent); box-shadow: 0 0 14px 1px #ff5c88; }
 .menu a { text-shadow: 0 2px 12px rgb(0 0 0 / 70%); }
 
 /* ===== Список робіт ===== */
+.panel { display: none; }
+.panel.is-shown { display: block; animation: panel-in .45s cubic-bezier(.2, .8, .2, 1); }
+.panel.is-leaving { display: block; position: absolute; inset: 80px 0 auto; pointer-events: none; animation: panel-out .25s ease-in forwards; }
+@keyframes panel-in { from { opacity: 0; transform: translateX(60vw); } }
+@keyframes panel-out { to { opacity: 0; transform: translateX(60vw); } }
+/* після натискання мишею проєкти вже на місці, тож анімація потрібна лише на телефоні */
+@media (hover: hover) { .panel.is-pinned { animation: none; } }
+
 .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 32px; }
 .heading h1 { font-size: 32px; letter-spacing: -.02em; }
 h2 { font-size: 20px; }
 
-.project { position: relative; z-index: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
-.project + .project { margin-top: 48px; }
-/* темне скло під карткою, розмітку не зсуває */
-.project::before, .detail::before {
+/* Одне велике фото, далі два поруч різної ширини, і знову. Підпис завжди під своїм фото */
+.panel.is-shown, .panel.is-leaving { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 72px 28px; align-items: start; }
+.panel > p { grid-column: 1 / -1; }
+.panel .heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* назва вкладки вже є в меню */
+.project { position: relative; grid-column: 1 / -1; }
+.project:nth-of-type(3n+2) { grid-column: span 7; }
+.project:nth-of-type(3n) { grid-column: span 5; }
+.project__image { aspect-ratio: 8 / 5; }
+.project:nth-of-type(3n+1) .project__image { aspect-ratio: 2 / 1; }
+.project:nth-of-type(3n) .project__image { aspect-ratio: 1; }
+.project__text { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-top: 12px; text-shadow: 0 1px 10px rgb(20 4 10 / 75%); }
+.project__text > p:not(.year), .project__text > ul { width: 100%; }
+.project:nth-of-type(3n+1) h3 { font-size: 28px; letter-spacing: -.02em; }
+.detail::before {
   content: "";
   position: absolute;
   inset: -16px;
@@ -131,21 +184,16 @@ h2 { font-size: 20px; }
   border-radius: 14px;
   background: linear-gradient(150deg, rgb(66 12 31 / 88%), rgb(24 4 11 / 93%) 60%);
   box-shadow: 0 24px 48px -12px rgb(0 0 0 / 65%), inset 0 1px 0 rgb(255 215 225 / 14%);
-  transition: border-color .25s, box-shadow .25s;
 }
-.project:hover::before {
-  border-color: rgb(255 150 175 / 45%);
-  box-shadow: 0 24px 60px -8px rgb(214 30 78 / 45%), inset 0 1px 0 rgb(255 215 225 / 30%);
-}
-.project__image { aspect-ratio: 8 / 5; align-self: start; border-radius: 6px; overflow: hidden; background: var(--panel); }
-.project__image, .detail img { box-shadow: 0 14px 30px -6px rgb(0 0 0 / 80%); }
+.project__image { align-self: start; overflow: hidden; background: var(--panel); }
+.detail img { box-shadow: 0 14px 30px -6px rgb(0 0 0 / 80%); }
 .detail { align-self: start; }
 .detail::before { inset: 56px -24px 56px; }
-.project__image img { height: 100%; object-fit: cover; transition: transform .4s; }
+.project__image img { height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .4s; }
 .mark { display: block; width: 34%; height: 100%; margin: auto; color: #fff; }
 .project__image:has(.mark) { background: #101114; }
-.project:hover .project__image img { transform: scale(1.05); }
-h3 { font-size: 18px; }
+.project:hover .project__image img { transform: scale(1.03); }
+h3 { font-size: 22px; letter-spacing: -.01em; }
 h3 a { text-decoration: none; }
 h3 a::after { content: ""; position: absolute; inset: 0; } /* натискається вся картка */
 .project:hover h3 a { color: var(--accent); }
@@ -153,6 +201,13 @@ h3 a::after { content: ""; position: absolute; inset: 0; } /* натискаєт
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
 .tags li { padding: 3px 12px; border-radius: 6px; background: var(--panel); color: var(--accent); font-size: 14px; }
+
+.project__text > p:not(.year) { margin-top: 4px; }
+.project .year { margin: 0; color: var(--text); }
+/* у списку технології звичайним рядком, без плашок */
+.project .tags { gap: 0; margin-top: 8px; }
+.project .tags li { padding: 0; background: none; color: var(--text); }
+.project .tags li + li::before { content: ",\00a0"; }
 
 .contacts { margin-top: 72px; }
 .contacts p { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
@@ -165,21 +220,34 @@ h3 a::after { content: ""; position: absolute; inset: 0; } /* натискаєт
 .detail .tags { margin-bottom: 20px; }
 
 /* ===== Планшет і телефон ===== */
+@media (max-width: 1200px) {
+  .works__title { right: auto; left: 0; top: -36px; translate: none; width: auto; white-space: nowrap; }
+}
 @media (max-width: 900px) {
-  .page { display: block; max-width: 680px; padding: 0 20px; }
-  .intro { position: static; min-height: 0; padding: 48px 0 0; }
+  .page { display: flex; flex-direction: column; gap: 0; width: auto; max-width: 680px; min-height: 100vh; min-height: 100svh; margin: 0 auto; padding: 0 20px; }
+  .intro { align-self: stretch; }
+  .detail { align-self: stretch; }
+  .reach { position: static; margin-top: auto; padding: 0 0 24px; text-align: center; }
+  .intro { position: static; min-height: 0; padding: 60px 0 0; }
+  .contact { position: absolute; top: 4px; left: 4px; }
   .logo { width: 230px; }
   .lang { top: 4px; right: 10px; }
-  .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin: 36px 0 0; padding: 0; }
+  .works { margin: 36px 0 0; padding: 0; text-align: center; }
+  .works__title { position: static; margin-bottom: 4px; text-align: center; }
+  .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; }
   .menu a { padding: 10px 0; }
+  .panel.is-leaving { inset: 40px 0 auto; }
   .menu a::before { display: none; }
   .menu a[aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
   main { padding: 40px 0 56px; }
   .detail::before { inset: 20px -14px 36px; }
 }
 @media (max-width: 560px) {
-  .project { grid-template-columns: 1fr; gap: 16px; }
+  .panel.is-shown, .panel.is-leaving { gap: 52px 0; }
+  .panel .project { grid-column: 1 / -1; }
+  .panel .project .project__image { margin: 0 -20px; }
+  .panel .project h3 { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, .back svg { transition: none !important; animation: none !important; }
+  *, *::before, .contact, .contact *, .menu a, .back svg { transition: none !important; animation: none !important; }
 }

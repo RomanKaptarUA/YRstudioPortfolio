@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { i18n } from './data/i18n.js';
-import { categories, site } from './data/site.js';
+import { categories, site, studioContacts } from './data/site.js';
 import { imageDirs } from './data/content.js';
 import pagesRouter from './routes/pages.js';
 
@@ -15,6 +15,7 @@ app.set('views', path.join(root, 'views'));
 // Доступне в усіх шаблонах
 app.locals.site = site;
 app.locals.categories = categories;
+app.locals.studioContacts = studioContacts;
 
 app.use(i18n);
 app.use(express.static(path.join(root, 'public')));

@@ -1,15 +1,15 @@
 // Працює лише на Cloudflare Pages: віддає готову сторінку мовою відвідувача.
-// Українські сторінки лежать у корені dist/, решта в dist/en/ і dist/ru/ (див. src/build.js).
+// Англійські сторінки лежать у корені dist/, решта в папках мов, наприклад dist/uk/ (див. src/build.js).
 import { defaultLanguage, detectLanguage } from '../src/data/i18n.js';
 
 async function findPage({ request, env, next }) {
-  const lang = detectLanguage(request.headers.get('cookie'), request.headers.get('accept-language'));
+  const lang = detectLanguage(request.headers.get('cookie'));
   if (lang === defaultLanguage) return next();
 
   const url = new URL(request.url);
   url.pathname = `/${lang}${url.pathname}`;
   const page = await env.ASSETS.fetch(new Request(url, request));
-  // Cloudflare сам виправляє /works/2d/ на /works/2d. Беремо це для адреси без /en
+  // Cloudflare сам виправляє /works/2d/ на /works/2d. Беремо це для адреси без /uk
   return page.headers.has('location') ? next() : page;
 }
 

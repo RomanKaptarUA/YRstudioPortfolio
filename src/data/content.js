@@ -24,6 +24,8 @@ function assertUnique(items, kind) {
   }
 }
 
+const imageUrl = (file) => (file ? `/images/${encodeURIComponent(path.posix.basename(file))}` : '');
+
 function toProject(data, slug, owner) {
   if (data.category && !findCategory(data.category)) {
     const allowed = categories.map((c) => c.slug).join(', ');
@@ -38,8 +40,10 @@ function toProject(data, slug, owner) {
     tags: data.tags ?? [],
     link: data.link ?? '',
     year: data.year ?? null,
+    order: data.order ?? Infinity,
     category: data.category ?? '',
-    image: data.image ? `/images/${encodeURIComponent(path.posix.basename(data.image))}` : '',
+    image: imageUrl(data.image),
+    cover: imageUrl(data.cover || data.image),
     slug,
   };
 }
@@ -74,10 +78,10 @@ const people = await Promise.all(
 assertUnique(people.flatMap((p) => p.slugs.map((name) => ({ name, owner: p.owner }))), 'Проєкт');
 assertUnique(people.flatMap((p) => p.imageFiles.map((name) => ({ name, owner: p.owner }))), 'Зображення');
 
-// Спершу нові, далі за назвою: порядок не залежить від автора
+// Спершу нові, далі за order і назвою: порядок не залежить від автора
 export const projects = people
   .flatMap((p) => p.projects)
-  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || translate(a.title, defaultLanguage).localeCompare(translate(b.title, defaultLanguage), 'uk'));
+  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (a.order < b.order ? -1 : a.order > b.order ? 1 : 0) || translate(a.title, defaultLanguage).localeCompare(translate(b.title, defaultLanguage), defaultLanguage));
 
 export const contacts = people.flatMap((p) => p.contacts);
 export const imageDirs = people.map((p) => p.imagesPath);

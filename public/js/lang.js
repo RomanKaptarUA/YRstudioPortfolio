@@ -1,7 +1,7 @@
-// Перемикач мови: запам'ятовує вибір на рік і перезавантажує сторінку
+// Перемикач мови: вибір діє до закриття браузера, далі знову англійська
 document.querySelectorAll('[data-lang]').forEach((button) => {
   button.addEventListener('click', () => {
-    document.cookie = `lang=${button.dataset.lang}; path=/; max-age=31536000; SameSite=Lax`;
+    document.cookie = `language=${button.dataset.lang}; path=/; SameSite=Lax`;
     location.reload();
   });
 });

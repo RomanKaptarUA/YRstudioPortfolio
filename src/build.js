@@ -16,8 +16,8 @@ const visible = (file) => !path.basename(file).startsWith('.');
 // Windows і Mac не розрізняють Shop.webp і shop.webp, а Cloudflare розрізняє
 async function assertImages() {
   const files = new Set((await Promise.all(imageDirs.map((dir) => readdir(dir)))).flat());
-  for (const { slug, image } of projects) {
-    const name = decodeURIComponent(path.posix.basename(image));
+  for (const [slug, url] of projects.flatMap((p) => [[p.slug, p.image], [p.slug, p.cover]])) {
+    const name = decodeURIComponent(path.posix.basename(url));
     if (name && !files.has(name)) {
       throw new Error(`Проєкт "${slug}": немає зображення "${name}". Перевірте назву, великі й малі літери теж.`);
     }
@@ -36,7 +36,7 @@ async function copyAssets() {
   await writeFile(path.join(dist, '_routes.json'), JSON.stringify(routes, null, 2));
 }
 
-// Відкриває сторінки сайту й зберігає їх: українські в корінь, решту в папки мов
+// Відкриває сторінки сайту й зберігає їх: англійські в корінь, решту в папки мов
 async function savePages() {
   const pages = [
     ['/', 'index.html'],
@@ -50,7 +50,7 @@ async function savePages() {
     for (const [url, file, status = 200] of pages) {
       for (const { code } of languages) {
         const response = await fetch(`http://127.0.0.1:${server.address().port}${url}`, {
-          headers: { cookie: `lang=${code}` },
+          headers: { cookie: `language=${code}` },
         });
         const html = await response.text();
         if (response.status !== status) throw new Error(`Сторінка ${url} (${code}) відповіла ${response.status}`);
@@ -70,4 +70,4 @@ await assertImages();
 await rm(dist, { recursive: true, force: true, maxRetries: 5 });
 await copyAssets();
 const count = await savePages();
-console.log(`Готово: ${count} сторінок × ${languages.length} мови в dist/`);
+console.log(`Готово: ${count} сторінок, мов: ${languages.length}, папка dist/`);
